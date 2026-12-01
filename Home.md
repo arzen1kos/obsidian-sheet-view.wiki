@@ -1,4 +1,4 @@
-# Sheet Views v.0.2.9
+# Sheet Views v.0.3.0
 
 ## ✦ What's New
 
@@ -11,30 +11,38 @@
 - Insert rows between existing rows
 - Deferred sorting with Reapply Sort
 
-### Visual Improvements
-
-- Clickable URL fields
-- Icon-based toolbar controls
-- Improved Gallery cards
-- Colour-coded list columns
-
-### Dashboard & Analytics
-
-- Metrics dashboard
-- KPI cards
-- Status-driven reporting
-
-### View Enhancements
+### View Improvements
 
 - Configurable Gallery layouts
 - Configurable Kanban layouts
 - Configurable Calendar layouts
 - Custom Gallery title fields
 - Custom Calendar title templates
-- Configurable Calendar date priorities
+- Custom Calendar date priority order
+- Icon-based toolbar controls
+
+### URL Enhancements
+
+- Clickable URL fields
+- Configure URL display names using another column
+- Consistent URL rendering across all views
+
+### Metrics Dashboard
+
+- KPI cards
+- Pipeline metrics
+- Response metrics
+- Status-based reporting
+- Configurable field mappings
 
 ### Canvas Integration
 
 - Canvas node labels
 - Improved canvas-node navigation
 - Existing link remapping preserved
+
+### Visual Improvements
+
+- Colour-coded list columns
+- Improved Gallery cards
+- Configurable field visibility per view
