@@ -1,203 +1,250 @@
-# Sheet Views 0.3.5
+# Sheet Views 0.3.8
 
-Version 0.3.5 focuses on interoperability, performance, and workflow improvements for larger datasets.
+Version 0.3.8 focuses on improving the Calendar experience for job-tracking workflows by reducing noise and surfacing only meaningful timeline events.
 
 ---
 
 ## ✦ Highlights
 
-### CSV Import & Export
+### Calendar Becomes Timeline-Focused
 
-Sheet Views can now exchange data with external spreadsheet tools.
+Calendar View now focuses on active application milestones rather than displaying every dated record.
 
-Supported integrations include:
+Only rows with the following statuses are shown:
 
-- Microsoft Excel
-- Google Sheets
-- LibreOffice Calc
-- ATS exports
-- CRM exports
-- Generic CSV sources
+- Applied
+- Interviewing
+
+This helps eliminate clutter from completed, rejected, withdrawn, blocked, or wishlist entries.
 
 ---
 
-### CSV Column Mapping
+## Automatic Status Filtering
 
-Imports now support interactive column mapping.
+Calendar View now automatically applies status filtering.
 
-You can:
+Included statuses:
 
-- Match incoming columns to existing columns
-- Create new columns
-- Ignore unwanted columns
-- Detect CSV headers
-- Preview import actions before applying
+- Applied
+- Interviewing
 
-This makes it easier to migrate existing trackers into Sheet Views.
+Excluded statuses:
 
----
+- Wishlist
+- Screening
+- Offer
+- Accepted
+- Rejected
+- Withdrawn
+- Ghosted
+- Blocked
 
-### Pagination
-
-Large sheets now render significantly faster.
-
-Features:
-
-- Configurable page size
-- Default page size of 25 rows
-- Filter-aware pagination
-- Sort-aware pagination
-
-Pagination operates only on currently visible rows.
-
-Example:
-
-500 rows total
-
-Filter applied:
-
-75 rows visible
-
-Page size:
-
-25
-
-Result:
-
-- Page 1 = rows 1–25
-- Page 2 = rows 26–50
-- Page 3 = rows 51–75
+This filtering is applied automatically and does not affect filters used in Table, Gallery, or Kanban views.
 
 ---
 
-### Dedicated Pagination Footer
+## Event Types
 
-Pagination controls are no longer part of the horizontally scrollable table area.
+Calendar entries are now displayed as two distinct event categories.
 
-Instead:
+### Applied
 
-- Controls remain visible below the table
-- Easier navigation on wide datasets
-- Better mobile usability
+Represents a job application submission.
+
+Uses:
+
+- Date Applied
+
+Visual label:
+
+```text
+Applied
+```
+
+Displayed content:
+
+```text
+Applied
+
+Software Engineer
+Gallagher
+```
 
 ---
 
-## Website Column Improvements
+### Interview
 
-The Website field has been redesigned for faster workflows.
+Represents a scheduled interview.
 
-### New Behaviour
+Uses:
 
-Valid URL:
+- Interview Date
 
-- Left Click → Open URL
-- Right Click → Edit URL
+Visual label:
 
-Missing URL:
+```text
+Interview
+```
 
-- Left Click → Edit URL
-- Right Click → Edit URL
+Displayed content:
+
+```text
+Interview
+
+Software Engineer
+Gallagher
+
+10:00 AM
+76 Hereford Street, Christchurch
+```
 
 ---
 
-### Globe Icon Display
+## Cleaner Event Cards
 
-Rather than displaying long URLs directly, website cells use a dedicated globe icon.
+Calendar entries have been simplified.
+
+Previous display:
+
+```text
+Role: Software Engineer
+Company: Gallagher
+```
+
+New display:
+
+```text
+Software Engineer
+Gallagher
+```
 
 Benefits:
 
-- More compact tables
-- Cleaner layouts
-- Better column resizing behaviour
+- Easier scanning
+- Less visual noise
+- More compact layout
+- More events visible at once
 
 ---
 
-### Custom Display Names
+## Improved Interview Visibility
 
-Website links can use another column as their label.
+Interview events now surface scheduling information directly inside the calendar.
 
-Examples:
+Displayed information:
 
 - Role
 - Company
-- Contact
-- Category
+- Interview Time
+- Interview Address
 
 Example:
 
-Stored:
-
-Website:
-https://company.com/job/123
-
-Role:
-Software Engineer
-
-Displayed:
+```text
+Interview
 
 Software Engineer
+Gallagher
 
-The original URL remains unchanged.
+2:30 PM
+Christchurch Office
+```
+
+This allows interview logistics to be viewed without opening the row editor.
 
 ---
 
-## Salary Column Improvements
+## Application Events Stay Minimal
 
-Salary data now supports richer compensation packages.
+Application events remain intentionally lightweight.
 
-Examples:
+Displayed information:
 
-$120,000
+- Role
+- Company
 
-$120,000 - $140,000
+Example:
 
-$200,000 - $220,000 + super
+```text
+Applied
 
-$200,000 - $220,000 + super + ESOP
+Software Engineer
+Gallagher
+```
 
-### Structure
+Hidden:
 
-Salary values are represented using three components:
+- Time
+- Address
+- Additional metadata
 
-- Minimum salary
-- Maximum salary
-- Notes
-
-This allows future filtering and reporting while retaining human-readable compensation descriptions.
+This keeps application timelines uncluttered.
 
 ---
 
-## Performance Improvements
+## Date Priorities
 
-Large-sheet performance has been improved through:
+Calendar View now uses dedicated date sources depending on event type.
 
-- Pagination
-- Reduced DOM rendering
-- Improved view updates
-- Better filtered-row handling
+### Applied Event
 
-These changes are especially noticeable for:
+Date source:
 
-- Job application pipelines
-- CRM databases
-- Research trackers
-- Large project boards
+```text
+Date Applied
+```
+
+### Interview Event
+
+Date source:
+
+```text
+Interview Date
+```
+
+This replaces generic date selection for job-tracking workflows and ensures each event appears on the most meaningful date.
+
+---
+
+## Better Timeline Tracking
+
+The Calendar View now acts more like an application timeline.
+
+Typical flow:
+
+```text
+Applied
+  ↓
+Interview
+  ↓
+Interview
+  ↓
+Offer
+  ↓
+Accepted
+```
+
+Only active milestones are surfaced inside the calendar while later outcomes continue to exist in the sheet data.
 
 ---
 
 ## Backwards Compatibility
 
-Version 0.3.5 remains fully compatible with existing `.osheet` files.
+Version 0.3.8 remains fully compatible with existing `.osheet` files.
 
 Existing:
 
 - Rows
 - Columns
 - Filters
-- Sorts
+- Sorting
 - Metrics
 - Canvas links
+- CSV imports
+- CSV exports
 - URL mappings
 - View configurations
 
 continue to function without migration.
+
+Only Calendar View rendering and event selection behaviour have changed.
