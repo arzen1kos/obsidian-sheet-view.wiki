@@ -1,167 +1,203 @@
-# Sheet Views v.0.3.0
-Version 0.3.0 introduces major quality-of-life improvements focused on data management, view customisation, URL handling, metrics, and workflow flexibility.
+# Sheet Views 0.3.5
+
+Version 0.3.5 focuses on interoperability, performance, and workflow improvements for larger datasets.
 
 ---
 
 ## ✦ Highlights
 
-### Resize and Reorder Columns
+### CSV Import & Export
 
-Table View now supports:
+Sheet Views can now exchange data with external spreadsheet tools.
 
-- Column resizing
-- Drag-and-drop column reordering
-- Persistent column widths
-- Persistent column order
+Supported integrations include:
 
-Your preferred layout is remembered automatically.
+- Microsoft Excel
+- Google Sheets
+- LibreOffice Calc
+- ATS exports
+- CRM exports
+- Generic CSV sources
 
 ---
 
-## Manual Row Ordering
+### CSV Column Mapping
 
-Rows can now be manually organised.
+Imports now support interactive column mapping.
+
+You can:
+
+- Match incoming columns to existing columns
+- Create new columns
+- Ignore unwanted columns
+- Detect CSV headers
+- Preview import actions before applying
+
+This makes it easier to migrate existing trackers into Sheet Views.
+
+---
+
+### Pagination
+
+Large sheets now render significantly faster.
 
 Features:
 
-- Drag-and-drop row ordering
-- Persistent ordering
-- Compatible with filters
+- Configurable page size
+- Default page size of 25 rows
+- Filter-aware pagination
+- Sort-aware pagination
 
-When a sort is active, manual edits mark the sort as stale instead of immediately reordering rows.
+Pagination operates only on currently visible rows.
 
-Use **Reapply Sort** whenever you want to restore the sorted view.
+Example:
 
----
+500 rows total
 
-## Insert Rows Anywhere
+Filter applied:
 
-New rows can now be inserted between existing rows.
+75 rows visible
 
-Simply hover between rows and use the insertion control.
+Page size:
 
-This is especially useful when organising applications, projects, CRM records, or research databases.
+25
 
----
+Result:
 
-## Configurable Views
-
-Gallery, Kanban, and Calendar views can now be customised independently.
-
-Configure:
-
-- Visible fields
-- Field order
-- Gallery card title field
-- Calendar display templates
-- Calendar date priorities
-
-This allows each view to show only the information that matters.
+- Page 1 = rows 1–25
+- Page 2 = rows 26–50
+- Page 3 = rows 51–75
 
 ---
 
-## Custom URL Display Names
+### Dedicated Pagination Footer
 
-Website fields now support custom labels.
+Pagination controls are no longer part of the horizontally scrollable table area.
 
-Instead of displaying:
+Instead:
 
-https://company.com/job/123
-
-you can display:
-
-Software Engineer
-
-while keeping the original URL stored internally.
-
-Configuration:
-
-1. Open Table View.
-2. Click the Website column header.
-3. Select **Customize display name...**
-4. Choose the desired column.
-
-The display label is used consistently across all views.
+- Controls remain visible below the table
+- Easier navigation on wide datasets
+- Better mobile usability
 
 ---
 
-## Metrics Dashboard
+## Website Column Improvements
 
-Track your pipeline using built-in KPI cards.
+The Website field has been redesigned for faster workflows.
+
+### New Behaviour
+
+Valid URL:
+
+- Left Click → Open URL
+- Right Click → Edit URL
+
+Missing URL:
+
+- Left Click → Edit URL
+- Right Click → Edit URL
+
+---
+
+### Globe Icon Display
+
+Rather than displaying long URLs directly, website cells use a dedicated globe icon.
+
+Benefits:
+
+- More compact tables
+- Cleaner layouts
+- Better column resizing behaviour
+
+---
+
+### Custom Display Names
+
+Website links can use another column as their label.
 
 Examples:
 
-- Total Applications
-- Submitted
-- Wishlist
-- Active Pipeline
-- Offers
-- Contacts
-- Interviews
-- Response Rate
-
-Metrics automatically update when filters change.
-
----
-
-## Improved Job Application Template
-
-New sheets now start with a practical application-tracking schema including:
-
-- Category
-- Date Applied
-- Status
-- Priority
-- Gaps
-- Date Posted
-- Website
 - Role
 - Company
-- Address
-- Location
-- Job Type
-- Mode
-- Salary
-- Contacts
-- Tech Stack
-- Note
+- Contact
+- Category
 
-All fields remain fully editable and can be adapted to other workflows.
+Example:
+
+Stored:
+
+Website:
+https://company.com/job/123
+
+Role:
+Software Engineer
+
+Displayed:
+
+Software Engineer
+
+The original URL remains unchanged.
 
 ---
 
-## Canvas Integration
+## Salary Column Improvements
 
-Continue linking rows directly to:
+Salary data now supports richer compensation packages.
 
+Examples:
+
+$120,000
+
+$120,000 - $140,000
+
+$200,000 - $220,000 + super
+
+$200,000 - $220,000 + super + ESOP
+
+### Structure
+
+Salary values are represented using three components:
+
+- Minimum salary
+- Maximum salary
 - Notes
-- Canvas files
-- Canvas nodes
 
-Additional improvements include:
-
-- Better node labels
-- Improved node navigation
-- Automatic link remapping on rename
+This allows future filtering and reporting while retaining human-readable compensation descriptions.
 
 ---
 
-## User Interface Refresh
+## Performance Improvements
 
-0.3.0 introduces a cleaner toolbar experience:
+Large-sheet performance has been improved through:
 
-- Icon-based view switcher
-- Icon-based sorting controls
-- Icon-based filtering controls
-- Icon-based configuration controls
-- Icon-based grouping controls
+- Pagination
+- Reduced DOM rendering
+- Improved view updates
+- Better filtered-row handling
 
-All controls remain keyboard accessible.
+These changes are especially noticeable for:
+
+- Job application pipelines
+- CRM databases
+- Research trackers
+- Large project boards
 
 ---
 
 ## Backwards Compatibility
 
-Version 0.3.0 remains fully compatible with existing `.osheet` files.
+Version 0.3.5 remains fully compatible with existing `.osheet` files.
 
-Existing data, views, filters, sorting rules, and canvas links continue to work without migration.
+Existing:
+
+- Rows
+- Columns
+- Filters
+- Sorts
+- Metrics
+- Canvas links
+- URL mappings
+- View configurations
+
+continue to function without migration.
